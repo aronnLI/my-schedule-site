@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Моё расписание — уроки, секции и виджеты в одном приложении</title>
+  <meta name="description" content="«Моё расписание» — универсальный Android-планировщик учёбы для школьников, студентов и всех, кто совмещает занятия и секции. Уроки и пары по дням, виджеты, напоминания, офлайн. Скачайте APK бесплатно.">
+  <meta name="theme-color" content="#06080c">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <!-- Графитовый фон с плавающими бликами -->
+  <div class="bg-scene" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+    <div class="aurora aurora-3"></div>
+    <div class="bg-vignette"></div>
+  </div>
+
+  <!-- SVG-иконки -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></symbol>
+    <symbol id="i-widget" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="3"/><rect x="3" y="14" width="18" height="6" rx="3"/><path d="M7 7.5h5M7 17h3"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Z"/><path d="M10 21h4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 7.7 8 9 4.6-1.3 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  </svg>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrap">
+      <a class="brand" href="#top" aria-label="Моё расписание — на главную">
+        <img src="assets/icon.svg" width="42" height="42" alt="">
+        <span class="brand-text">Моё расписание<small>уроки · секции · виджеты</small></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Основная навигация">
+        <a href="#features">Возможности</a>
+        <a href="#for-you">Для кого</a>
+        <a href="#widgets">Виджеты</a>
+        <a href="#install">Установка</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-small" href="downloads/my-schedule-debug.apk" download="my-schedule-1.2.0.apk">
+          <svg class="icon"><use href="#i-download"/></svg>
+          Скачать APK
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="navLinks">
+          <svg class="icon"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Android 8.0+ · версия 1.2.0 · для учёбы и не только
+          </div>
+          <h1>Твоё расписание.<br><span class="grad-text">Всегда под рукой.</span></h1>
+          <p class="lead">
+            Уроки и пары, секции и кружки, напоминания и виджеты — в одном гибком планировщике.
+            Настройте его под свой класс, колледж, вуз или плотный график: всё в стеклянном графитовом интерфейсе и на домашнем экране.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-large" href="downloads/my-schedule-debug.apk" download="my-schedule-1.2.0.apk">
+              <svg class="icon"><use href="#i-download"/></svg>
+              <span>Скачать приложение <small>APK · 12,2 МБ</small></span>
+            </a>
+            <a class="btn btn-ghost btn-large" href="#features">
+              Что внутри
+              <svg class="icon"><use href="#i-arrow"/></svg>
+            </a>
+          </div>
+          <ul class="hero-facts" aria-label="Ключевые цифры">
+            <li><strong>7</strong><span>дней недели с переключением</span></li>
+            <li><strong>2</strong><span>стеклянных виджета для главного экрана</span></li>
+            <li><strong>0</strong><span>рекламы и сетевых запросов</span></li>
+          </ul>
+        </div>
+
+        <!-- Телефон-макет с рабочим переключением дней -->
+        <div class="hero-visual reveal">
+          <div class="phone-glow" aria-hidden="true"></div>
+          <div class="phone" role="img" aria-label="Макет экрана приложения «Моё расписание» с демонстрацией переключения дней">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <div class="phone-screen">
+              <div class="mock-status"><span>8:48</span><span class="mock-status-right">5G ▮▮▮ 87%</span></div>
+              <div class="mock-top">
+                <div>
+                  <div class="mock-kicker">МОЁ РАСПИСАНИЕ</div>
+                  <div class="mock-date">Пятница, 18.12 · нечётная неделя</div>
+                </div>
+                <span class="mock-avatar" aria-hidden="true">М</span>
+              </div>
+
+              <div class="mock-card mock-hero-card">
+                <div class="mock-row-between">
+                  <span class="mock-label">ДАЛЕЕ</span>
+                  <span class="mock-pill">Сегодня</span>
+                </div>
+                <div class="mock-title">Геометрия</div>
+                <div class="mock-sub">Урок · Кабинет 3</div>
+                <div class="mock-count-row">
+                  <div>
+                    <div class="mock-time">Сегодня, 09:20–10:00</div>
+                    <div class="mock-muted">через</div>
+                  </div>
+                  <div class="mock-count">00:32</div>
+                </div>
+              </div>
+
+              <div class="mock-card mock-schedule">
+                <div class="mock-row-between">
+                  <span class="mock-section-title">Расписание по дням</span>
+                  <span class="mock-link" id="mockDayLabel">Пятница</span>
+                </div>
+                <div class="mock-days" id="mockDays" role="tablist" aria-label="Дни недели"></div>
+                <div class="mock-day-heading">
+                  <span id="mockDayTitle">Пятница</span>
+                  <span class="mock-day-count" id="mockDayCount"></span>
+                </div>
+                <div class="mock-lessons" id="mockLessons" aria-live="polite"></div>
+                <div class="mock-sections-title"><span>Секции и кружки</span><span class="mock-count-badge" id="mockClubsCount">0</span></div>
+                <div class="mock-empty" id="mockClubs">На этот день секций пока нет</div>
+              </div>
+
+              <div class="mock-tabbar" aria-hidden="true">
+                <span class="active"><svg class="icon"><use href="#i-calendar"/></svg>Расписание</span>
+                <span><svg class="icon"><use href="#i-clock"/></svg>Главная</span>
+                <span><svg class="icon"><use href="#i-widget"/></svg>Виджет</span>
+              </div>
+            </div>
+          </div>
+          <div class="floating-chip chip-1"><span class="chip-dot"></span>Расписание под себя</div>
+          <div class="floating-chip chip-2"><span class="chip-dot amber"></span>Виджеты 4×2 и 4×1</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats-band" aria-label="Коротко о приложении">
+      <div class="container stats-grid">
+        <div class="stat reveal"><strong>7</strong><span>дней недели с переключением</span></div>
+        <div class="stat reveal"><strong>2</strong><span>размера виджетов: 4×2 и 4×1</span></div>
+        <div class="stat reveal"><strong>∞</strong><span>записей без лимита</span></div>
+        <div class="stat reveal"><strong>0</strong><span>рекламы и сетевых запросов</span></div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow"><span class="eyebrow-dot"></span>Возможности</span>
+          <h2>Продумано до мелочей</h2>
+          <p>Всё, что нужно для спокойного учебного дня: расписание, секции, напоминания и виджеты.</p>
+        </div>
+        <div class="features-grid">
+          <article class="glass-card feature reveal">
+            <span class="feature-icon"><svg class="icon"><use href="#i-calendar"/></svg></span>
+            <h3>Переключение по дням</h3>
+            <p>Удобная лента дней недели: для каждого дня — отдельные блоки уроков и секций. Текущий день отмечен подсказкой «Сегодня».</p>
+          </article>
+          <article class="glass-card feature reveal">
+            <span class="feature-icon teal"><svg class="icon"><use href="#i-layers"/></svg></span>
+            <h3>Уроки и секции</h3>
+            <p>Предмет, педагог, кабинет, время и цвет-метка. Для уроков — повторение по чётным или нечётным неделям.</p>
+          </article>
+          <article class="glass-card feature reveal">
+            <span class="feature-icon amber"><svg class="icon"><use href="#i-clock"/></svg></span>
+            <h3>Гибкий график и чётные недели</h3>
+            <p>Уроки только по чётным или нечётным неделям, ручной выбор недели, тёмная графитовая, светлая или системная тема.</p>
+          </article>
+          <article class="glass-card feature reveal">
+            <span class="feature-icon"><svg class="icon"><use href="#i-widget"/></svg></span>
+            <h3>Стеклянные виджеты</h3>
+            <p>Виджеты 4×2 и 4×1 на домашнем экране: ближайший урок или секция. Обновляются раз в минуту и открывают приложение по нажатию.</p>
+          </article>
+          <article class="glass-card feature reveal">
+            <span class="feature-icon amber"><svg class="icon"><use href="#i-bell"/></svg></span>
+            <h3>Напоминания</h3>
+            <p>За 10 минут до урока или секции. Работают офлайн через системные уведомления Android.</p>
+          </article>
+          <article class="glass-card feature reveal">
+            <span class="feature-icon teal"><svg class="icon"><use href="#i-shield"/></svg></span>
+            <h3>Данные под контролем</h3>
+            <p>Всё хранится локально в Room. Экспорт и импорт JSON, локальные резервные копии и восстановление — без регистрации и облака.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ДЛЯ КОГО -->
+    <section class="section audience-section" id="for-you">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow"><span class="eyebrow-dot"></span>Для кого</span>
+          <h2>Подходит не только школам</h2>
+          <p>Приложение легко подстроить под свои задачи: школа, пары в колледже или вузе, курсы, секции и хобби. Выберите сценарий, похожий на ваш.</p>
+        </div>
+        <div class="audience-tabs reveal" role="tablist" aria-label="Сценарии использования">
+          <button class="audience-tab active" type="button" role="tab" aria-selected="true" aria-controls="panel-school" id="tab-school" data-audience="school">Школьнику</button>
+          <button class="audience-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-study" id="tab-study" data-audience="study">Студенту</button>
+          <button class="audience-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-clubs" id="tab-clubs" data-audience="clubs">Секции и хобби</button>
+          <button class="audience-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-family" id="tab-family" data-audience="family">Родителям</button>
+        </div>
+        <div class="audience-panels reveal">
+          <article class="glass-card audience-panel active" id="panel-school" role="tabpanel" aria-labelledby="tab-school" data-panel="school">
+            <span class="mini-badge">5–11 класс</span>
+            <h3>Школьное расписание без путаницы</h3>
+            <p>Уроки по дням недели с педагогами, кабинетами и временем. Можно добавить перекусы, обед, час самоподготовки и кружки — всё на одном экране.</p>
+            <ul class="check-list">
+              <li><svg class="icon"><use href="#i-check"/></svg>Предметы, педагоги и кабинеты</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Чётные и нечётные недели</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Секции и кружки рядом с уроками</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Виджет с ближайшим уроком или секцией</li>
+            </ul>
+            <p class="audience-hint">Готовый пример расписания уже внутри — его можно отредактировать под свою школу, колледж или вуз и заменить своим.</p>
+          </article>
+          <article class="glass-card audience-panel" id="panel-study" role="tabpanel" aria-labelledby="tab-study" data-panel="study">
+            <span class="mini-badge teal">Колледж · вуз · курсы</span>
+            <h3>Пары и дедлайны под контролем</h3>
+            <p>Составьте расписание занятий на неделю: аудитории, время, преподаватели и дополнительные курсы. Приложение подскажет, что дальше и сколько осталось до начала.</p>
+            <ul class="check-list">
+              <li><svg class="icon"><use href="#i-check"/></svg>Пары и занятия по дням недели</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Повторение по чётным/нечётным неделям</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Напоминания за 10 минут до начала</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Экспорт JSON и локальные резервные копии</li>
+            </ul>
+            <p class="audience-hint">Подходит для любого количества пар и предметов — лимита на число записей нет.</p>
+          </article>
+          <article class="glass-card audience-panel" id="panel-clubs" role="tabpanel" aria-labelledby="tab-clubs" data-panel="clubs">
+            <span class="mini-badge amber">После уроков</span>
+            <h3>Секции и хобби не потеряются</h3>
+            <p>Секция может идти несколько раз в неделю: укажите дни, место и время — приложение покажет ближайшее занятие и напомнит о нём.</p>
+            <ul class="check-list">
+              <li><svg class="icon"><use href="#i-check"/></svg>Несколько дней недели для одной секции</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Место, время и цвет-метка</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Напоминание за 10 минут до начала</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Строка «До секции» в виджете</li>
+            </ul>
+            <p class="audience-hint">Секции и уроки показываются вместе по каждому дню недели.</p>
+          </article>
+          <article class="glass-card audience-panel" id="panel-family" role="tabpanel" aria-labelledby="tab-family" data-panel="family">
+            <span class="mini-badge teal">Для семьи</span>
+            <h3>Расписание ребёнка всегда под рукой</h3>
+            <p>Заполните расписание вместе и вынесите виджет на домашний экран: ближайший урок или секция видны без открытия приложения.</p>
+            <ul class="check-list">
+              <li><svg class="icon"><use href="#i-check"/></svg>Понятный интерфейс без лишних настроек</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Напоминания до урока или секции</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Работает офлайн, без рекламы и регистрации</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Резервные копии и перенос данных через JSON</li>
+            </ul>
+            <p class="audience-hint">Данные хранятся только на устройстве и не отправляются в облако.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ПОД СЕБЯ -->
+    <section class="section customize-section" id="customize">
+      <div class="container">
+        <div class="customize-panel reveal">
+          <div class="customize-copy">
+            <span class="eyebrow"><span class="eyebrow-dot teal"></span>Под ваши задачи</span>
+            <h2>Собери свой набор</h2>
+            <p>Отметьте, что важно именно вам. Приложение модульное: ненужные разделы можно не заполнять, а нужные — настроить под свой график.</p>
+            <div class="need-chips" id="needChips" role="group" aria-label="Что важно в расписании">
+              <label class="need-chip"><input type="checkbox" value="lessons" checked><span>Уроки и пары</span></label>
+              <label class="need-chip"><input type="checkbox" value="clubs" checked><span>Секции и кружки</span></label>
+              <label class="need-chip"><input type="checkbox" value="theme" checked><span>Тёмная и светлая тема</span></label>
+              <label class="need-chip"><input type="checkbox" value="widgets" checked><span>Виджеты 4×2 и 4×1</span></label>
+              <label class="need-chip"><input type="checkbox" value="reminders" checked><span>Напоминания</span></label>
+              <label class="need-chip"><input type="checkbox" value="backup" checked><span>Экспорт и резервные копии</span></label>
+            </div>
+            <p class="need-note">В приложении уже есть готовый пример расписания — его можно отредактировать, удалить записи или <a href="downloads/blank-schedule.json" download="blank-schedule.json">скачать пустой шаблон JSON</a> и начать с чистого листа.</p>
+          </div>
+          <div class="glass-card need-result" aria-live="polite">
+            <span class="mini-badge teal" id="needBadge">Ваш набор</span>
+            <h3 id="needTitle">Полный набор для учёбы</h3>
+            <ul class="check-list" id="needResult"></ul>
+            <a class="btn btn-primary" href="downloads/my-schedule-debug.apk" download="my-schedule-1.2.0.apk">
+              <svg class="icon"><use href="#i-download"/></svg>
+              <span>Скачать под свои задачи <small>APK · 12,2 МБ</small></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOWCASE -->
+    <section class="section showcase-section" id="showcase">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow"><span class="eyebrow-dot teal"></span>Расписание</span>
+          <h2>Один экран — весь день</h2>
+          <p>Выберите день недели, и приложение покажет его уроки и секции в одном месте. Новый урок или секция сразу привязываются к выбранному дню.</p>
+        </div>
+        <div class="showcase-grid">
+          <article class="glass-card showcase-card showcase-main reveal">
+            <div class="showcase-copy">
+              <span class="mini-badge">Дни недели</span>
+              <h3>Пн → Вс одним касанием</h3>
+              <p>Стеклянные пилюли дней показывают количество событий. Переключение плавное, с анимацией, а выбранный день всегда перед глазами.</p>
+              <ul class="check-list">
+                <li><svg class="icon"><use href="#i-check"/></svg>Для каждого дня — отдельные уроки и секции</li>
+                <li><svg class="icon"><use href="#i-check"/></svg>Кнопки «Урок» и «Секция» сразу для выбранного дня</li>
+                <li><svg class="icon"><use href="#i-check"/></svg>Пустые дни подсказывают, что добавить</li>
+              </ul>
+            </div>
+            <div class="showcase-visual days-demo" aria-hidden="true">
+              <div class="demo-days">
+                <span class="demo-day active">Пн<small>6</small></span>
+                <span class="demo-day">Вт<small>7</small></span>
+                <span class="demo-day">Ср<small>8</small></span>
+                <span class="demo-day">Чт<small>7</small></span>
+                <span class="demo-day">Пт<small>8</small></span>
+                <span class="demo-day muted">Сб<small>—</small></span>
+                <span class="demo-day muted">Вс<small>—</small></span>
+              </div>
+              <div class="demo-day-title">Понедельник <span>уроков: 5 · перекус: 1</span></div>
+              <div class="demo-lesson"><span class="demo-bar indigo"></span><div><strong>Алгебра</strong><small>11:00–11:40 · Сергей Анатольевич · каб. 6</small></div></div>
+              <div class="demo-lesson"><span class="demo-bar indigo"></span><div><strong>Геометрия</strong><small>11:50–12:30 · Сергей Анатольевич · каб. 6</small></div></div>
+              <div class="demo-lesson"><span class="demo-bar orange"></span><div><strong>История России</strong><small>12:35–13:15 · Роман Камилевич · каб. 1</small></div></div>
+              <div class="demo-lesson"><span class="demo-bar cyan"></span><div><strong>Информатика</strong><small>13:20–14:00 · Анастасия Владимировна · каб. 3</small></div></div>
+            </div>
+          </article>
+
+          <article class="glass-card showcase-card reveal">
+            <span class="mini-badge amber">Главный экран</span>
+            <h3>«Сейчас / далее»</h3>
+            <p>Ближайшее событие с обратным отсчётом и текущие уроки — всё на одном экране. Если событий нет, приложение спокойно покажет «Нет событий».</p>
+            <div class="mini-mock">
+              <div class="mini-mock-row"><span class="dot indigo"></span><div><strong>Алгебра</strong><small>через 01:25 · каб. 6</small></div><span class="mini-time">01:25</span></div>
+              <div class="mini-mock-row"><span class="dot amber"></span><div><strong>История России</strong><small>12:35–13:15 · каб. 1</small></div><span class="mini-time">12:35</span></div>
+              <div class="mini-mock-row"><span class="dot teal"></span><div><strong>Русский язык</strong><small>14:10–14:50 · каб. 3</small></div><span class="mini-time">14:10</span></div>
+            </div>
+          </article>
+
+          <article class="glass-card showcase-card reveal">
+            <span class="mini-badge teal">Гибкий старт</span>
+            <h3>Заполнено под вас — в любом классе и вузе</h3>
+            <p>В приложении есть готовый пример расписания, чтобы освоиться быстрее. Любую запись можно изменить или удалить, а для чистого старта — импортировать пустой шаблон JSON из раздела «Собери свой набор».</p>
+            <div class="chips">
+              <span>школа, колледж, вуз</span>
+              <span>пары и секции</span>
+              <span>чётность недель</span>
+              <span>педагоги и кабинеты</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- WIDGETS -->
+    <section class="section widgets-section" id="widgets">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow"><span class="eyebrow-dot amber"></span>Виджеты</span>
+          <h2>Стеклянный графит — даже на домашнем экране</h2>
+          <p>Два размера на выбор: подробный 4×2 и компактный 4×1. Красиво, информативно и всегда актуально.</p>
+        </div>
+        <div class="widgets-layout">
+          <div class="widgets-stage reveal">
+            <div class="widget-demo widget-4x2">
+              <div class="widget-gloss"></div>
+              <div class="w-header"><span>МОЁ РАСПИСАНИЕ</span><span>Пт, 18.12</span></div>
+              <div class="w-event">До урока: 00:25 (Алгебра)</div>
+              <div class="w-meta">
+                <div class="w-meta-pill teal">
+                  <span>БЛИЖАЙШЕЕ СОБЫТИЕ</span>
+                  <strong>Сегодня, 11:00–11:40</strong>
+                </div>
+                <div class="w-meta-pill amber">
+                  <span>МЕСТО</span>
+                  <strong>Кабинет 6</strong>
+                </div>
+              </div>
+            </div>
+            <div class="widget-demo widget-4x1">
+              <div class="widget-gloss"></div>
+              <span class="w-bullet">●</span>
+              <div class="w-compact-text">
+                <strong>До урока: 00:25 (Алгебра)</strong>
+                <span>Сегодня · 11:00–11:40 · Кабинет 6</span>
+              </div>
+            </div>
+            <div class="widget-captions">
+              <span>4×2 — подробный</span>
+              <span>4×1 — компактный</span>
+            </div>
+          </div>
+          <div class="widgets-copy reveal">
+            <h3>Красиво и полезно</h3>
+            <p>Виджеты выполнены в том же стеклянном графитовом стиле, что и приложение: мягкий градиент, полупрозрачные пилюли с деталями события и аккуратная типографика.</p>
+            <ul class="check-list">
+              <li><svg class="icon"><use href="#i-check"/></svg>Обновляются каждую минуту</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Нажатие открывает приложение</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Две темы: графитовая и светлая</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Работают полностью офлайн</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD -->
+    <section class="section download-section" id="download">
+      <div class="container">
+        <div class="download-panel reveal">
+          <div class="download-glow" aria-hidden="true"></div>
+          <div class="download-main">
+            <span class="eyebrow"><span class="eyebrow-dot"></span>Скачать</span>
+            <h2>«Моё расписание» для Android</h2>
+            <p class="lead">Скачайте APK, установите на телефон и откройте. Внутри — готовый пример расписания, который можно отредактировать под себя или заменить пустым шаблоном.</p>
+            <div class="download-actions">
+              <a class="btn btn-primary btn-large" href="downloads/my-schedule-debug.apk" download="my-schedule-1.2.0.apk">
+                <svg class="icon"><use href="#i-download"/></svg>
+                <span>Скачать APK <small>версия 1.2.0 · 12,2 МБ</small></span>
+              </a>
+              <a class="btn btn-ghost" href="#install">Как установить</a>
+            </div>
+            <div class="file-meta">
+              <span><strong>Файл:</strong> my-schedule-debug.apk</span>
+              <span><strong>Android:</strong> 8.0+</span>
+              <span><strong>Размер:</strong> 12 753 379 байт</span>
+            </div>
+            <div class="hash-box">
+              <span class="hash-label">SHA-256</span>
+              <code id="shaHash">4b8362f3a74eb4c6e24239e226a721de03c8e2ce1c59bef98b7073dcbfd8d53f</code>
+              <button class="copy-btn" id="copyHash" type="button" aria-label="Скопировать SHA-256">
+                <svg class="icon"><use href="#i-copy"/></svg>
+                <span>Копировать</span>
+              </button>
+            </div>
+          </div>
+          <div class="download-aside">
+            <div class="glass-card whats-new">
+              <h3>Что нового в 1.2.0</h3>
+              <ul class="check-list">
+                <li><svg class="icon"><use href="#i-check"/></svg>Переключение между днями недели: уроки и секции для каждого дня</li>
+                <li><svg class="icon"><use href="#i-check"/></svg>Новые стеклянные виджеты 4×2 и 4×1</li>
+                <li><svg class="icon"><use href="#i-check"/></svg>Готовый пример расписания с педагогами и кабинетами — можно заменить своим</li>
+                <li><svg class="icon"><use href="#i-check"/></svg>Кнопки добавления привязаны к выбранному дню</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTALL -->
+    <section class="section install-section" id="install">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow"><span class="eyebrow-dot teal"></span>Установка</span>
+          <h2>Установить — минута</h2>
+          <p>APK распространяется напрямую: магазин приложений не нужен.</p>
+        </div>
+        <ol class="steps-grid">
+          <li class="glass-card step reveal">
+            <span class="step-num">01</span>
+            <h3>Скачайте APK</h3>
+            <p>Нажмите «Скачать APK» и сохраните файл <code>my-schedule-debug.apk</code> на телефон.</p>
+          </li>
+          <li class="glass-card step reveal">
+            <span class="step-num">02</span>
+            <h3>Откройте файл</h3>
+            <p>Найдите загруженный файл в уведомлениях или файловом менеджере и нажмите на него.</p>
+          </li>
+          <li class="glass-card step reveal">
+            <span class="step-num">03</span>
+            <h3>Разрешите установку</h3>
+            <p>Если Android спросит про неизвестный источник — разрешите установку для браузера или файлового менеджера.</p>
+          </li>
+          <li class="glass-card step reveal">
+            <span class="step-num">04</span>
+            <h3>Готово</h3>
+            <p>Откройте приложение: пример расписания уже внутри. Добавьте свои уроки и секции или начните с пустого шаблона.</p>
+          </li>
+        </ol>
+        <p class="install-note reveal">
+          <svg class="icon"><use href="#i-shield"/></svg>
+          Это отладочная сборка, подписанная стандартным debug-ключом. Для личного использования на своём устройстве она подходит; для публикации в магазине нужна отдельная release-подпись.
+        </p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq-section" id="faq">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow"><span class="eyebrow-dot"></span>Вопросы</span>
+          <h2>Коротко о главном</h2>
+        </div>
+        <div class="faq-list reveal">
+          <details open>
+            <summary>Нужен ли интернет для работы приложения?</summary>
+            <p>Нет. Приложение и виджеты работают полностью офлайн: данные хранятся локально, сетевых запросов и рекламы нет.</p>
+          </details>
+          <details>
+            <summary>Почему при установке появляется предупреждение?</summary>
+            <p>APK не распространяется через магазин приложений и подписан отладочным ключом. Android может попросить разрешить установку из неизвестного источника — это нормально для прямой установки.</p>
+          </details>
+          <details>
+            <summary>Расписание уроков уже заполнено?</summary>
+            <p>В приложении есть готовый пример расписания на 36 записей: уроки, педагоги, кабинеты, перекусы/обеды и часы самоподготовки. Его можно отредактировать под себя, удалить ненужные записи или импортировать <a href="downloads/blank-schedule.json" download="blank-schedule.json">пустой шаблон JSON</a> и заполнить всё с чистого листа.</p>
+          </details>
+          <details>
+            <summary>Подойдёт ли приложение для колледжа, вуза или курсов?</summary>
+            <p>Да. Добавляйте пары, занятия и секции по дням недели, указывайте аудитории и время; для сменного расписания есть чётные и нечётные недели. Количество записей не ограничено.</p>
+          </details>
+          <details>
+            <summary>Можно ли перенести данные на другой телефон?</summary>
+            <p>Да. В настройках есть экспорт и импорт JSON, а также локальные резервные копии. Данные не уходят в облако без вашего участия.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <div class="footer-brand">
+        <img src="assets/icon.svg" width="36" height="36" alt="">
+        <div>
+          <strong>Моё расписание</strong>
+          <span>Android-приложение для учёбы и порядка</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#features">Возможности</a>
+        <a href="#for-you">Для кого</a>
+        <a href="#widgets">Виджеты</a>
+        <a href="#download">Скачать</a>
+        <a href="#faq">Вопросы</a>
+      </div>
+      <div class="footer-meta">
+        <span>2026 · версия 1.2.0</span>
+        <a href="downloads/my-schedule-debug.apk" download="my-schedule-1.2.0.apk">my-schedule-debug.apk</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
