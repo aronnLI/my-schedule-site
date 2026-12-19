@@ -8,7 +8,8 @@
 - `assets/styles.css` — стеклянная графитовая тема, адаптивная вёрстка, стили сценариев и конструктора, анимации появления.
 - `assets/app.js` — переключение дней в макете телефона, вкладки «Для кого», конструктор набора требований, мобильное меню, копирование SHA-256, появление блоков при прокрутке.
 - `assets/icon.svg` — иконка сайта.
-- `downloads/my-schedule-debug.apk` — актуальный APK (версия 1.4.0).
+- `downloads/my-schedule-debug.apk` — актуальный APK (версия 1.5.0).
+- `version.json` — манифест обновлений для приложения: `versionCode`, `versionName`, `apkUrl`, `notes`, `sizeBytes`, `sha256`. Приложение читает его при запуске и в настройках, чтобы показать уведомление о новой версии.
 - `downloads/blank-schedule.json` — пустой шаблон резервной копии, чтобы начать с чистого листа (импорт JSON в настройках приложения).
 
 ## Локальный запуск
@@ -23,11 +24,11 @@ python -m http.server 8765 --directory C:\dev\MyScheduleSite
 
 ## Скачивание APK
 
-Кнопки «Скачать APK» ведут на `downloads/my-schedule-debug.apk` (атрибут `download` предлагает сохранить файл как `my-schedule-1.4.0.apk`).
+Кнопки «Скачать APK» ведут на `downloads/my-schedule-debug.apk` (атрибут `download` предлагает сохранить файл как `my-schedule-1.5.0.apk`).
 
-- Версия: 1.4.0 (versionCode 5)
-- Размер: 12 653 614 байт
-- SHA-256: `3388adfc9d5aff0a6ee7d1135c5d4a5ee42363b431a079f44010692dbf5a70dc`
+- Версия: 1.5.0 (versionCode 6)
+- Размер: 12 687 089 байт
+- SHA-256: `6dc04e20e66e0d1ef93c59d43e95560237aca2a4a1781e68256365ebb2401a7b`
 - Android: 8.0+ (minSdk 26)
 
 При публикации сайта в интернете скопируйте папку `MyScheduleSite` целиком вместе с `downloads/`.

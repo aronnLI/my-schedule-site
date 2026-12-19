@@ -1,0 +1,9 @@
+{
+  "versionCode": 6,
+  "versionName": "1.5.0",
+  "apkUrl": "https://aronnli.github.io/my-schedule-site/downloads/my-schedule-debug.apk",
+  "notes": "Уведомление о выходе новой версии и обновление прямо из приложения. Оптимизирована анимация фона — настройки больше не тормозят.",
+  "sizeBytes": 12687089,
+  "sha256": "6dc04e20e66e0d1ef93c59d43e95560237aca2a4a1781e68256365ebb2401a7b",
+  "publishedAt": "2026-12-19"
+}
